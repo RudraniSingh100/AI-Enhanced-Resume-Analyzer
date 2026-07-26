@@ -36,14 +36,19 @@
             {{ form.submit(class="btn btn-primary") }}
         </div>
     </form>
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}
-        <div class="alert alert-info mt-4">
-          {% for category, message in messages %}
-            <div class="alert alert-{{ category }}">{{ message }}</div>
-          {% endfor %}
+    {% if scores %}
+    <section class="results" aria-live="polite">
+        <h2>Your ATS-style match score</h2>
+        <p class="score">{{ resume_match_score }}%</p>
+        <div class="score-grid">
+            <div><strong>Skills</strong><span>{{ scores.skills_score }}%</span></div>
+            <div><strong>Experience</strong><span>{{ scores.experience_score }}%</span></div>
+            <div><strong>Education</strong><span>{{ scores.education_score }}%</span></div>
+            <div><strong>Resume structure</strong><span>{{ scores.structure_score }}%</span></div>
         </div>
-      {% endif %}
-    {% endwith %}
+        <h3>Suggested improvements</h3>
+        <p>{{ feedback or 'Your resume aligns well with the provided role.' }}</p>
+    </section>
+    {% endif %}
 </div>
 {% endblock %}

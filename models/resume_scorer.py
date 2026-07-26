@@ -1,35 +1,11 @@
-import torch
-from transformers import pipeline
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-# Lazy-load the pre-trained model to avoid slow startup
-nlp = None
-
-def get_model():
-    global nlp
-    if nlp is None:
-        nlp = pipeline(
-            'feature-extraction',
-            model='distilbert-base-uncased',
-            framework='pt'
-        )
-    return nlp
-
-
 def calculate_similarity(text1, text2):
-    model = get_model()
-
-    # Generate embeddings
-    vec1 = model(text1)
-    vec2 = model(text2)
-
-    # Average pooling to get fixed-size vectors
-    vec1_mean = torch.mean(torch.as_tensor(vec1), dim=1)
-    vec2_mean = torch.mean(torch.as_tensor(vec2), dim=1)
-
-    # Cosine similarity
-    similarity = cosine_similarity(vec1_mean, vec2_mean)[0][0]
-    return similarity
+    if not text1.strip() or not text2.strip():
+        return 0.0
+    vectors = TfidfVectorizer(stop_words='english').fit_transform([text1, text2])
+    return float(cosine_similarity(vectors[0], vectors[1])[0][0])
 
 
 def check_resume_structure(resume_text):
@@ -86,14 +62,7 @@ def score_resume(resume_data, job_description_data):
 
     structure_score, sections = check_resume_structure(resume_data['full_text'])
 
-    total_score = (
-        0.3 * entity_score +
-        0.3 * skills_score +
-        0.2 * experience_score +
-        0.2 * education_score +
-        0.1 * structure_score
-    )
-
+    total_score = 0.25 * entity_score + 0.3 * skills_score + 0.2 * experience_score + 0.15 * education_score + 0.1 * structure_score
     return {
         'total_score': round(total_score, 2),
         'entity_score': round(entity_score, 2),

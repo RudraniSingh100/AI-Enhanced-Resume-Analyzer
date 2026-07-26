@@ -2,7 +2,20 @@
 
 An AI-powered web application that analyzes resumes against job descriptions and generates an **ATS-style Resume Match Score**, helping candidates understand how well their resume aligns with a specific role.
 
-The system uses **NLP and transformer-based semantic similarity** to simulate how modern Applicant Tracking Systems (ATS) screen resumes.
+The system uses **NLP-inspired keyword extraction and semantic-style similarity scoring** to simulate how modern Applicant Tracking Systems (ATS) screen resumes.
+
+## Live deployment
+
+Deploy this project to Render using the included `render.yaml`, then add the resulting HTTPS URL to your resume. The service runs with Gunicorn and accepts uploaded PDF or DOCX resumes up to 10 MB.
+
+### Deploy to Render
+
+1. Push this repository to GitHub.
+2. In [Render](https://render.com), select **New +** → **Blueprint** and connect this repository.
+3. Render detects `render.yaml`; click **Apply** and wait for the service to become live.
+4. Copy the generated `https://ai-resume-analyzer.onrender.com`-style URL into your resume.
+
+For an attractive resume entry, use: **AI Resume Analyzer — Live Demo | GitHub** and hyperlink “Live Demo” to your Render URL and “GitHub” to this repository.
 
 ---
 
@@ -114,10 +127,8 @@ All factors contribute to a final **ATS-style match percentage**.
 - Flask-WTF
 
 ### AI / NLP
-- Transformers (DistilBERT)
-- PyTorch
+- TF-IDF similarity scoring
 - scikit-learn
-- spaCy
 
 ### Document Processing
 - PyPDF2

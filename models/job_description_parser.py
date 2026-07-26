@@ -1,13 +1,17 @@
-import spacy
+import re
 
-nlp = spacy.load('en_core_web_sm')
+STOP_WORDS = {
+    'a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'for', 'from', 'in',
+    'is', 'of', 'on', 'or', 'that', 'the', 'to', 'with', 'you', 'your'
+}
 
 def extract_keywords(text):
-    doc = nlp(text)
-    keywords = set([token.lemma_.lower() for token in doc if token.pos_ in {'NOUN', 'PROPN', 'ADJ'} and not token.is_stop])
-    return keywords
+    return {
+        word.lower() for word in re.findall(r"[A-Za-z][A-Za-z0-9+#.-]*", text)
+        if len(word) > 1 and word.lower() not in STOP_WORDS
+    }
 
-def parse_job_description(job_description_text, job_responsibilities_text, job_experience_text, job_skills_text, job_education_text):
+def parse_job_description(job_description_text, job_responsibilities_text='', job_experience_text='', job_skills_text='', job_education_text=''):
     combined_text = f"{job_description_text} {job_responsibilities_text} {job_experience_text} {job_skills_text} {job_education_text}"
     keywords = extract_keywords(combined_text)
     return {

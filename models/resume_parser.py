@@ -1,7 +1,5 @@
-import spacy
 import docx
-
-nlp = spacy.load('en_core_web_sm')
+import re
 
 
 def extract_text_from_docx(docx_file):
@@ -26,7 +24,6 @@ def extract_section(text, section_title):
 
 
 def parse_resume(resume_text):
-    doc = nlp(resume_text)
     skills = extract_section(resume_text, 'skills')
     experience = extract_section(resume_text, 'experience')
     education = extract_section(resume_text, 'education')
@@ -35,6 +32,8 @@ def parse_resume(resume_text):
         'skills': skills.lower(),
         'experience': experience.lower(),
         'education': education.lower(),
-        'entities': [ent.text for ent in doc.ents],
+        # Capitalized terms provide a lightweight proxy for named entities without
+        # requiring a large language model at application startup.
+        'entities': re.findall(r'\b[A-Z][A-Za-z0-9+.#-]*\b', resume_text),
         'full_text': resume_text
     }

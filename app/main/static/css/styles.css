@@ -6,7 +6,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
 }
 
 .container {
@@ -14,6 +14,8 @@ body {
     padding: 2rem;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: min(760px, calc(100% - 3rem));
+    margin: 2rem 0;
 }
 
 h1 {
@@ -30,6 +32,7 @@ h1 {
     padding: 0.5rem;
     border: 1px solid #ced4da;
     border-radius: 4px;
+    box-sizing: border-box;
 }
 
 .btn {
@@ -62,4 +65,40 @@ h1 {
 .alert-danger {
     background-color: #f8d7da;
     color: #721c24;
+}
+
+.results {
+    border-top: 1px solid #dee2e6;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+}
+
+.score {
+    color: #007bff;
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0.25rem 0 1rem;
+    text-align: center;
+}
+
+.score-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.score-grid div {
+    background: #f1f7ff;
+    border-radius: 6px;
+    padding: 0.8rem;
+}
+
+.score-grid span {
+    display: block;
+    font-size: 1.25rem;
+    margin-top: 0.2rem;
+}
+
+@media (max-width: 520px) {
+    .score-grid { grid-template-columns: 1fr; }
 }

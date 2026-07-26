@@ -1,4 +1,4 @@
-from flask import render_template, flash, redirect, url_for, request
+from flask import render_template, flash
 from . import main
 from .forms import ResumeForm
 from models.resume_parser import parse_resume, extract_text_from_docx
@@ -6,7 +6,7 @@ from models.job_description_parser import parse_job_description
 from models.resume_scorer import score_resume, generate_feedback
 from werkzeug.utils import secure_filename
 import os
-import PyPDF2
+from pypdf import PdfReader
 
 ALLOWED_EXTENSIONS = {'pdf', 'doc', 'docx'}
 
@@ -14,12 +14,8 @@ def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 def extract_text_from_pdf(pdf_file):
-    reader = PyPDF2.PdfFileReader(pdf_file)
-    text = ''
-    for page_num in range(reader.numPages):
-        page = reader.getPage(page_num)
-        text += page.extract_text()
-    return text
+    reader = PdfReader(pdf_file)
+    return '\n'.join(page.extract_text() or '' for page in reader.pages)
 
 @main.route('/', methods=['GET', 'POST'])
 def index():
@@ -53,13 +49,9 @@ def index():
 
             feedback = generate_feedback(resume_data, job_description_data)
 
-            flash(f'Resume Match Score: {resume_match_score}%', 'success')
-            flash(f'Details:', 'info')
-            flash(f'Resume Structure: {scores["entity_score"]}%', 'info')
-            flash(f'Skills Match: {scores["skills_score"]}%', 'info')
-            flash(f'Experience Match: {scores["experience_score"]}%', 'info')
-            flash(f'Education Match: {scores["education_score"]}%', 'info')
-            flash(f'Issues: {feedback}', 'warning')
-            return redirect(url_for('main.index'))
+            return render_template(
+                'index.html', form=form, scores=scores, feedback=feedback,
+                resume_match_score=resume_match_score
+            )
 
     return render_template('index.html', form=form)
