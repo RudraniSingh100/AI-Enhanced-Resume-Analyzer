@@ -8,7 +8,7 @@ from werkzeug.utils import secure_filename
 import os
 from pypdf import PdfReader
 
-ALLOWED_EXTENSIONS = {'pdf', 'doc', 'docx'}
+ALLOWED_EXTENSIONS = {'pdf', 'docx'}
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -33,7 +33,7 @@ def index():
             filename = secure_filename(resume_file.filename)
             file_extension = filename.rsplit('.', 1)[1].lower()
 
-            if file_extension in {'doc', 'docx'}:
+            if file_extension == 'docx':
                 resume_text = extract_text_from_docx(resume_file)
             elif file_extension == 'pdf':
                 resume_text = extract_text_from_pdf(resume_file)

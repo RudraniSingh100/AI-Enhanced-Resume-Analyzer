@@ -4,18 +4,18 @@ An AI-powered web application that analyzes resumes against job descriptions and
 
 The system uses **NLP-inspired keyword extraction and semantic-style similarity scoring** to simulate how modern Applicant Tracking Systems (ATS) screen resumes.
 
-## Live deployment
+## Deploy anywhere
 
-Deploy this project to Render using the included `render.yaml`, then add the resulting HTTPS URL to your resume. The service runs with Gunicorn and accepts uploaded PDF or DOCX resumes up to 10 MB.
+This repository is deployment-portable, so the application code does not change between hosts. Set a strong `SECRET_KEY` in your hosting provider's environment-variable dashboard.
 
-### Deploy to Render
+| Host | What to use |
+| --- | --- |
+| Vercel | Import this repository. Vercel detects `wsgi.py`; static assets are in `public/`. |
+| Render | Create a Blueprint; `render.yaml` configures the build and start command. |
+| Railway, Heroku, or similar PaaS | The `Procfile` starts Gunicorn. |
+| Any Docker host (Fly.io, Google Cloud Run, DigitalOcean, etc.) | Build from the included `Dockerfile`; it listens on the host-provided `PORT` (or port 8000 locally). |
 
-1. Push this repository to GitHub.
-2. In [Render](https://render.com), select **New +** → **Blueprint** and connect this repository.
-3. Render detects `render.yaml`; click **Apply** and wait for the service to become live.
-4. Copy the generated `https://ai-resume-analyzer.onrender.com`-style URL into your resume.
-
-For an attractive resume entry, use: **AI Resume Analyzer — Live Demo | GitHub** and hyperlink “Live Demo” to your Render URL and “GitHub” to this repository.
+The service does not persist uploaded resumes, which is appropriate for privacy and serverless/free hosting. For an attractive resume entry, use: **AI Resume Analyzer — Live Demo | GitHub** and hyperlink “Live Demo” to the deployed URL and “GitHub” to this repository.
 
 ---
 
@@ -63,14 +63,7 @@ pip install -r requirements.txt
 
 ---
 
-### 5️⃣ Download spaCy Language Model
-```sh
-python -m spacy download en_core_web_sm
-```
-
----
-
-### 6️⃣ Run the Application
+### 5️⃣ Run the Application
 ```sh
 python run.py
 ```
@@ -95,7 +88,7 @@ http://127.0.0.1:5000/
 
 ## 🧠 How It Works
 The analysis is based on:
-- Skill similarity using **DistilBERT embeddings**
+- TF-IDF skill similarity
 - Experience relevance
 - Education alignment
 - Keyword & entity overlap
@@ -131,7 +124,7 @@ All factors contribute to a final **ATS-style match percentage**.
 - scikit-learn
 
 ### Document Processing
-- PyPDF2
+- pypdf
 - python-docx
 
 ---
@@ -143,13 +136,17 @@ AI_Resume_Analyzer/
 │   ├── main/
 │   │   ├── routes.py
 │   │   ├── forms.py
-│   │   ├── templates/
-│   │   └── static/
+│   │   └── templates/
 │-- models/
 │   ├── resume_parser.py
 │   ├── job_description_parser.py
 │   └── resume_scorer.py
 │-- requirements.txt
+│-- wsgi.py
+│-- public/static/
+│-- Dockerfile
+│-- Procfile
+│-- vercel.json
 │-- README.md
 │-- run.py
 ```
@@ -158,7 +155,7 @@ AI_Resume_Analyzer/
 
 ## 🚀 Enhancements
 - Explicit ATS-style scoring
-- Transformer-based semantic similarity
+- Deployment configurations for serverless, PaaS, and Docker hosts
 - Resume structure validation
 - Improved feedback clarity
 
