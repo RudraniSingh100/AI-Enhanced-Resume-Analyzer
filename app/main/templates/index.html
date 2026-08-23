@@ -40,14 +40,25 @@
     <section class="results" aria-live="polite">
         <h2>Your ATS-style match score</h2>
         <p class="score">{{ resume_match_score }}%</p>
+        <p><strong>{{ analysis.label }}.</strong> {{ analysis.summary }}</p>
         <div class="score-grid">
             <div><strong>Skills</strong><span>{{ scores.skills_score }}%</span></div>
             <div><strong>Experience</strong><span>{{ scores.experience_score }}%</span></div>
             <div><strong>Education</strong><span>{{ scores.education_score }}%</span></div>
             <div><strong>Resume structure</strong><span>{{ scores.structure_score }}%</span></div>
         </div>
-        <h3>Suggested improvements</h3>
-        <p>{{ feedback or 'Your resume aligns well with the provided role.' }}</p>
+        {% if analysis.matched_skills %}
+        <h3>Matched skills</h3>
+        <p>{{ analysis.matched_skills | join(', ') }}</p>
+        {% endif %}
+        {% if analysis.priorities %}
+        <h3>Recommended next steps</h3>
+        <ol>
+            {% for priority in analysis.priorities %}
+            <li><strong>{{ priority.title }}:</strong> {{ priority.detail }}</li>
+            {% endfor %}
+        </ol>
+        {% endif %}
     </section>
     {% endif %}
 </div>

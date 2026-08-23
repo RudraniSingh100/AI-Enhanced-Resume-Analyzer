@@ -47,10 +47,10 @@ def index():
             scores = score_resume(resume_data, job_description_data)
             resume_match_score = scores["total_score"]
 
-            feedback = generate_feedback(resume_data, job_description_data)
+            analysis = generate_feedback(resume_data, job_description_data)
 
             return render_template(
-                'index.html', form=form, scores=scores, feedback=feedback,
+                'index.html', form=form, scores=scores, analysis=analysis,
                 resume_match_score=resume_match_score
             )
 
