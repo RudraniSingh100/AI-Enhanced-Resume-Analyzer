@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: ai-resume-analyzer
+    name: ai-enhanced-resume-analyzer
     runtime: python
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn --workers 2 --bind 0.0.0.0:$PORT wsgi:app

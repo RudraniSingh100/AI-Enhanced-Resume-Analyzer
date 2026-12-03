@@ -1,4 +1,4 @@
-# AI Resume Analyzer with ATS Match Scoring
+# AI-Enhanced Resume Analyzer
 
 An ATS-style resume analysis web application that compares a resume with a job description and produces a transparent match score with tailored recommendations.
 
@@ -15,7 +15,7 @@ This repository is deployment-portable, so the application code does not change 
 | Railway, Heroku, or similar PaaS | The `Procfile` starts Gunicorn. |
 | Any Docker host (Fly.io, Google Cloud Run, DigitalOcean, etc.) | Build from the included `Dockerfile`; it listens on the host-provided `PORT` (or port 8000 locally). |
 
-The service does not persist uploaded resumes, which is appropriate for privacy and serverless/free hosting. For an attractive resume entry, use: **AI Resume Analyzer — Live Demo | GitHub** and hyperlink “Live Demo” to the deployed URL and “GitHub” to this repository.
+The service does not persist uploaded resumes, which is appropriate for privacy and serverless/free hosting. For an attractive resume entry, use: **AI-Enhanced Resume Analyzer — Live Demo | GitHub** and hyperlink “Live Demo” to the deployed URL and “GitHub” to this repository.
 
 ### Enable the optional AI review
 
