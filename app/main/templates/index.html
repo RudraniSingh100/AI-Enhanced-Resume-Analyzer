@@ -32,6 +32,11 @@
             {{ form.job_education.label(class="form-control-label") }}
             {{ form.job_education(class="form-control") }}
         </div>
+        <div class="form-group ai-consent">
+            {{ form.enable_ai_review() }}
+            {{ form.enable_ai_review.label }}
+            <small>Optional. When enabled, your resume text (with email and phone redacted) is sent to the configured AI provider for a qualitative review.</small>
+        </div>
         <div class="form-group">
             {{ form.submit(class="btn btn-primary") }}
         </div>
@@ -58,6 +63,16 @@
             <li><strong>{{ priority.title }}:</strong> {{ priority.detail }}</li>
             {% endfor %}
         </ol>
+        {% endif %}
+        {% if ai_review %}
+        <section class="ai-review">
+            <h3>AI-assisted review</h3>
+            {% if ai_review.status == 'complete' %}
+            <p>{{ ai_review.text }}</p>
+            {% else %}
+            <p>{{ ai_review.message }}</p>
+            {% endif %}
+        </section>
         {% endif %}
     </section>
     {% endif %}

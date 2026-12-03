@@ -24,11 +24,12 @@ def extract_list_items(text):
         if item.strip() and len(item.strip()) > 1
     ]
 
-def parse_job_description(job_description_text, job_responsibilities_text='', job_experience_text='', job_skills_text='', job_education_text=''):
+def parse_job_description(job_description_text, job_responsibilities_text='', job_experience_text='', job_skills_text='', job_education_text='', job_title=''):
     combined_text = f"{job_description_text} {job_responsibilities_text} {job_experience_text} {job_skills_text} {job_education_text}"
     keywords = extract_keywords(combined_text)
     required_skills = extract_list_items(job_skills_text)
     return {
+        'title': job_title,
         'text': job_description_text,
         'responsibilities': job_responsibilities_text,
         'experience': job_experience_text,

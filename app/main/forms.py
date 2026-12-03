@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import FileField, StringField, TextAreaField, SubmitField
+from wtforms import BooleanField, FileField, StringField, TextAreaField, SubmitField
 from wtforms.validators import DataRequired
 
 class ResumeForm(FlaskForm):
@@ -10,4 +10,5 @@ class ResumeForm(FlaskForm):
     job_experience = TextAreaField('Required Experience', validators=[DataRequired()])
     job_skills = TextAreaField('Required Skills', validators=[DataRequired()])
     job_education = TextAreaField('Required Education', validators=[DataRequired()])
+    enable_ai_review = BooleanField('Generate an AI review')
     submit = SubmitField('Submit')

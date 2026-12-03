@@ -2,7 +2,7 @@
 
 An ATS-style resume analysis web application that compares a resume with a job description and produces a transparent match score with tailored recommendations.
 
-The current implementation uses **rule-based section parsing, keyword overlap, and TF-IDF cosine similarity**. It is an educational matching tool, not a replacement for a production ATS or a hiring decision.
+The core implementation uses **rule-based section parsing, keyword overlap, and TF-IDF cosine similarity**. An optional LLM-assisted review can add qualitative, evidence-based feedback when the applicant opts in and an API key is configured. This is an educational matching tool, not a replacement for a production ATS or a hiring decision.
 
 ## Deploy anywhere
 
@@ -16,6 +16,17 @@ This repository is deployment-portable, so the application code does not change 
 | Any Docker host (Fly.io, Google Cloud Run, DigitalOcean, etc.) | Build from the included `Dockerfile`; it listens on the host-provided `PORT` (or port 8000 locally). |
 
 The service does not persist uploaded resumes, which is appropriate for privacy and serverless/free hosting. For an attractive resume entry, use: **AI Resume Analyzer — Live Demo | GitHub** and hyperlink “Live Demo” to the deployed URL and “GitHub” to this repository.
+
+### Enable the optional AI review
+
+The deterministic score works without an API key. To enable the opt-in LLM review, configure these environment variables in your hosting provider:
+
+```sh
+OPENAI_API_KEY=your_api_key
+OPENAI_MODEL=your_available_text_model
+```
+
+The applicant must select **Generate an AI review** before any resume content is sent to the configured provider. The app redacts email addresses and phone numbers before sending the request, sets the request to non-persistent mode, and does not store the uploaded file.
 
 ---
 
@@ -83,6 +94,7 @@ http://127.0.0.1:5000/
 - Section-wise scoring
 - Resume-section completeness checks
 - Matched skills and prioritized improvement recommendations
+- Optional opt-in LLM-assisted qualitative review
 
 ---
 
@@ -97,9 +109,9 @@ The analysis combines the following signals:
 
 The output is an **ATS-style match percentage** with explicit skill gaps and practical next steps. Scores are heuristic indicators, not a prediction of hiring outcomes.
 
-### What this project does not use
+### AI scope
 
-The current branch does **not** use DistilBERT, spaCy, PyTorch, or transformer embeddings. Earlier versions may have referenced those tools, but the current implementation deliberately uses scikit-learn TF-IDF scoring and lightweight rules for faster, more portable deployments.
+The numeric score is transparent and deterministic: it uses scikit-learn TF-IDF scoring and lightweight rules. The optional AI review uses an LLM API for natural-language feedback; it does not alter the numeric score. The current branch does **not** use DistilBERT, spaCy, PyTorch, or locally hosted transformer embeddings.
 
 ---
 
@@ -109,6 +121,7 @@ The current branch does **not** use DistilBERT, spaCy, PyTorch, or transformer e
 - Match interpretation: Strong match, Partial match, or Needs tailoring
 - Matched and missing required skills
 - Prioritized, actionable next steps
+- Optional AI-assisted qualitative review, with applicant consent
 
 ---
 
@@ -127,6 +140,7 @@ The current branch does **not** use DistilBERT, spaCy, PyTorch, or transformer e
 ### AI / NLP
 - TF-IDF similarity scoring
 - scikit-learn
+- OpenAI Python SDK (optional LLM review)
 
 ### Document Processing
 - pypdf

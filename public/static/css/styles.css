@@ -31,5 +31,8 @@ h1 { text-align: center; margin-bottom: 2rem; }
 .score-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(2, 1fr); }
 .score-grid div { background: #f1f7ff; border-radius: 6px; padding: 0.8rem; }
 .score-grid span { display: block; font-size: 1.25rem; margin-top: 0.2rem; }
+.ai-consent small { display: block; color: #495057; margin-top: 0.35rem; }
+.ai-review { border-left: 4px solid #007bff; margin-top: 1.5rem; padding: 0.25rem 0 0.25rem 1rem; }
+.ai-review p { white-space: pre-line; }
 
 @media (max-width: 520px) { .score-grid { grid-template-columns: 1fr; } }

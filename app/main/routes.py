@@ -1,9 +1,10 @@
-from flask import render_template, flash
+from flask import current_app, render_template
 from . import main
 from .forms import ResumeForm
 from models.resume_parser import parse_resume, extract_text_from_docx
 from models.job_description_parser import parse_job_description
 from models.resume_scorer import score_resume, generate_feedback
+from models.ai_reviewer import generate_ai_review
 from werkzeug.utils import secure_filename
 import os
 from pypdf import PdfReader
@@ -42,16 +43,26 @@ def index():
 
             resume_data = parse_resume(resume_text)
             job_description_data = parse_job_description(
-                job_description, job_responsibilities, job_experience, job_skills, job_education
+                job_description, job_responsibilities, job_experience, job_skills,
+                job_education, job_title
             )
             scores = score_resume(resume_data, job_description_data)
             resume_match_score = scores["total_score"]
 
             analysis = generate_feedback(resume_data, job_description_data)
+            ai_review = None
+            if form.enable_ai_review.data:
+                ai_review = generate_ai_review(
+                    resume_data,
+                    job_description_data,
+                    scores,
+                    current_app.config['OPENAI_API_KEY'],
+                    current_app.config['OPENAI_MODEL'],
+                )
 
             return render_template(
                 'index.html', form=form, scores=scores, analysis=analysis,
-                resume_match_score=resume_match_score
+                resume_match_score=resume_match_score, ai_review=ai_review
             )
 
     return render_template('index.html', form=form)
