@@ -1,8 +1,8 @@
 # AI Resume Analyzer with ATS Match Scoring
 
-An AI-powered web application that analyzes resumes against job descriptions and generates an **ATS-style Resume Match Score**, helping candidates understand how well their resume aligns with a specific role.
+An ATS-style resume analysis web application that compares a resume with a job description and produces a transparent match score with tailored recommendations.
 
-The system uses **NLP-inspired keyword extraction and semantic-style similarity scoring** to simulate how modern Applicant Tracking Systems (ATS) screen resumes.
+The current implementation uses **rule-based section parsing, keyword overlap, and TF-IDF cosine similarity**. It is an educational matching tool, not a replacement for a production ATS or a hiring decision.
 
 ## Deploy anywhere
 
@@ -23,7 +23,7 @@ The service does not persist uploaded resumes, which is appropriate for privacy 
 
 ### 1️⃣ Prerequisites
 Make sure you have the following installed:
-- Python 3.8 or higher
+- Python 3.9 or higher (Python 3.12 is used for the deployment runtime)
 - pip (comes with Python)
 - Git
 
@@ -31,7 +31,7 @@ Make sure you have the following installed:
 
 ### 2️⃣ Clone the Repository
 ```sh
-git clone https://github.com/rudranisingh100/AI_Resume_Analyzer.git
+git clone https://github.com/RudraniSingh100/AI_Resume_Analyzer.git
 cd AI_Resume_Analyzer
 ```
 
@@ -81,29 +81,34 @@ http://127.0.0.1:5000/
 - Job description comparison
 - **ATS-style Resume Match Score (0–100%)**
 - Section-wise scoring
-- Missing section detection
-- Resume improvement suggestions
+- Resume-section completeness checks
+- Matched skills and prioritized improvement recommendations
 
 ---
 
 ## 🧠 How It Works
-The analysis is based on:
-- TF-IDF skill similarity
-- Experience relevance
-- Education alignment
-- Keyword & entity overlap
-- Resume structure completeness  
-  (Skills, Experience, Education, Projects)
+The analysis combines the following signals:
 
-All factors contribute to a final **ATS-style match percentage**.
+- **Keyword overlap (25%)**: overlap between normalized resume and job-description terms.
+- **Skills similarity (30%)**: TF-IDF cosine similarity between the resume skills section and required skills.
+- **Experience similarity (20%)**: TF-IDF cosine similarity between the experience section and required experience.
+- **Education similarity (15%)**: TF-IDF cosine similarity between the education section and required education.
+- **Structure completeness (10%)**: detection of common resume sections, such as Skills, Experience, Education, Projects, and contact details.
+
+The output is an **ATS-style match percentage** with explicit skill gaps and practical next steps. Scores are heuristic indicators, not a prediction of hiring outcomes.
+
+### What this project does not use
+
+The current branch does **not** use DistilBERT, spaCy, PyTorch, or transformer embeddings. Earlier versions may have referenced those tools, but the current implementation deliberately uses scikit-learn TF-IDF scoring and lightweight rules for faster, more portable deployments.
 
 ---
 
 ## 📊 Output
 - Resume Match Score
 - Skills / Experience / Education scores
-- Missing sections
-- Actionable feedback
+- Match interpretation: Strong match, Partial match, or Needs tailoring
+- Matched and missing required skills
+- Prioritized, actionable next steps
 
 ---
 
@@ -146,6 +151,8 @@ AI_Resume_Analyzer/
 │-- public/static/
 │-- Dockerfile
 │-- Procfile
+│-- render.yaml
+│-- runtime.txt
 │-- vercel.json
 │-- README.md
 │-- run.py
@@ -154,7 +161,7 @@ AI_Resume_Analyzer/
 ---
 
 ## 🚀 Enhancements
-- Explicit ATS-style scoring
+- Transparent, weighted ATS-style scoring
 - Deployment configurations for serverless, PaaS, and Docker hosts
 - Resume structure validation
 - Improved feedback clarity

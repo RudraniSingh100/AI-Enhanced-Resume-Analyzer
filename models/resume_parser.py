@@ -52,8 +52,5 @@ def parse_resume(resume_text):
         'skills': skills.lower(),
         'experience': experience.lower(),
         'education': education.lower(),
-        # Capitalized terms provide a lightweight proxy for named entities without
-        # requiring a large language model at application startup.
-        'entities': [entity.lower() for entity in re.findall(r'\b[A-Z][A-Za-z0-9+.#-]*\b', resume_text)],
         'full_text': resume_text
     }
